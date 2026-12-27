@@ -19,3 +19,11 @@ bevy = { version = "0.20.1", default-features = false, features = ["bevy_window"
 [dev-dependencies]
 bevy = "0.20.1"
 avian3d = "0.8"
+
+# Cuts debug info to speed up linking and reduce target/ size
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies don't need debug info: much faster linking, smaller target/
+[profile.dev.package."*"]
+debug = 0
