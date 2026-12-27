@@ -48,7 +48,7 @@ impl Plugin for ThirdPersonCameraPlugin {
 /// fn spawn_camera(mut commands: Commands) {
 ///     commands.spawn((
 ///         ThirdPersonCamera::default(),
-///         Camera3dBundle::default()
+///         Camera3d::default(),
 ///     ));
 /// }
 /// ```
@@ -200,11 +200,11 @@ impl Offset {
 /// use bevy::prelude::*;
 /// use bevy_third_person_camera::{CustomGamepadSettings, ThirdPersonCamera};
 /// fn spawn_camera(mut commands: Commands) {
-///    let settings =  CustomGamepadSettings::default()
-///    commands.spawn((
-///        ThirdPersonCamera::default().with_custom_settings(settings)
-///        Camera3dBundle::default(),
-///    ));
+///     let settings = CustomGamepadSettings::default();
+///     commands.spawn((
+///         ThirdPersonCamera::default().witb_gamepad_settings(settings),
+///         Camera3d::default(),
+///     ));
 /// }
 /// ```
 #[derive(Component)]
@@ -251,8 +251,8 @@ impl Default for CustomGamepadSettings {
 /// use bevy_third_person_camera::ThirdPersonCameraTarget;
 /// fn spawn_player(mut commands: Commands) {
 ///     commands.spawn((
-///         PbrBundle::default(),
-///         ThirdPersonCameraTarget
+///         ThirdPersonCameraTarget,
+///         Transform::default(),
 ///     ));
 /// }
 /// ```
